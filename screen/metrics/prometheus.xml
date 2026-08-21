@@ -45,7 +45,7 @@ along with this software (see the LICENSE.md file). If not, see
             <!-- OS data -->
             <set field="osMXBean" from="java.lang.management.ManagementFactory.getOperatingSystemMXBean()"/>
             <set field="moquiOsLoad" from="osMXBean.getSystemLoadAverage()" type="String"/>
-            <set field="moquiOsAvailableProcessors" from="osMXBean.getAvailableProcessors()"/>
+            <set field="moquiOsAvailableProcessors" from="osMXBean.getAvailableProcessors()" type="String"/>
             <set field="runtimeFile" from="new File(ec.factory.runtimePath)"/>
             <set field="diskFreeRuntime" from="runtimeFile.getFreeSpace()" type="String"/>
             <set field="diskTotalRuntime" from="runtimeFile.getTotalSpace()" type="String"/>
@@ -70,7 +70,7 @@ along with this software (see the LICENSE.md file). If not, see
             <set field="threadMXBean" from="java.lang.management.ManagementFactory.getThreadMXBean()"/>
             <set field="jvmThreadCount" from="threadMXBean.getThreadCount()" type="String"/>
             <set field="jvmPeakThreadCount" from="threadMXBean.getPeakThreadCount()" type="String"/>
-            <set field="jvmTotalStartedThreadCount" from="threadMXBean.getTotalStartedThreadCount()"/>
+            <set field="jvmTotalStartedThreadCount" from="threadMXBean.getTotalStartedThreadCount()" type="String"/>
 
             <set field="cpuArch" from="osMXBean.getArch().replace('\\', '\\\\').replace('&quot;', '\\&quot;')"/>
             <set field="osName" from="osMXBean.getName().replace('\\', '\\\\').replace('&quot;', '\\&quot;')"/>
@@ -137,8 +137,8 @@ along with this software (see the LICENSE.md file). If not, see
                  MNode serviceFacadeNode = ec.factory.confXmlRoot.first("service-facade")
                  jobQueueMax = (serviceFacadeNode.attribute("job-queue-max") ?: "0") as int
              </script>
-            <set field="jobRunnerJobsRunning" from="jobWorkerPool.getActiveCount() + jobWorkerPool.queue.size()"/>
-            <set field="jobRunnerJobSlots" from="jobQueueMax + jobWorkerPool.getMaximumPoolSize()"/>
+            <set field="jobRunnerJobsRunning" from="jobWorkerPool.getActiveCount() + jobWorkerPool.queue.size()" type="String"/>
+            <set field="jobRunnerJobSlots" from="jobQueueMax + jobWorkerPool.getMaximumPoolSize()" type="String"/>
 
             <set field="dataSources" from="[]"/>
             <iterate list="ec.entity.getDataSourcesInfo()" entry="dataSource">
